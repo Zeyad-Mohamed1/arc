@@ -1,0 +1,12 @@
+services:
+  web:
+    image: arc-web
+    platform: linux/amd64
+    build:
+      context: .
+    ports:
+      - "127.0.0.1:3510:3000"
+    restart: unless-stopped
+    environment:
+      SITE_URL: https://arc.easytechsolutions.site
+      NODE_ENV: production
